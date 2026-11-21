@@ -1,0 +1,24 @@
+name: Test custom report with Handlebars template
+on:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - id: action
+        uses: .
+        with:
+          report-path: tests/fixtures/ctrf/passing.json
+          custom-report: "true"
+          template-path: tests/fixtures/templates/custom.hbs
+      - name: Assert custom template rendered
+        env:
+          SUMMARY: ${{ steps.action.outputs.summary }}
+        run: |
+          echo "summary: $SUMMARY"
+          if ! printf '%s' "$SUMMARY" | grep -qF "CUSTOM-MARKER total=3 passed=3"; then
+            echo "FAIL: custom template output not found"
+            exit 1
+          fi
+          echo "PASS"

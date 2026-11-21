@@ -1,0 +1,19 @@
+{
+  "results": {
+    "tool": { "name": "jest" },
+    "summary": {
+      "tests": 2,
+      "passed": 1,
+      "failed": 1,
+      "pending": 0,
+      "skipped": 0,
+      "other": 0,
+      "start": 1722511783500,
+      "stop": 1722511785500
+    },
+    "tests": [
+      { "name": "delta passes", "status": "passed", "duration": 150, "filePath": "tests/delta.test.ts", "suite": "delta" },
+      { "name": "epsilon breaks", "status": "failed", "duration": 250, "filePath": "tests/epsilon.test.ts", "suite": "epsilon", "message": "expected 1 to equal 2", "trace": "epsilon.test.ts:10" }
+    ]
+  }
+}

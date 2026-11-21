@@ -1,0 +1,46 @@
+name: Test title, specific report and write-ctrf-to-file
+on:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - id: action
+        uses: .
+        with:
+          report-path: tests/fixtures/ctrf/passing.json
+          title: My Custom Test Title
+          test-list-report: "true"
+          write-ctrf-to-file: out/processed/ctrf.json
+      - name: Assert title and selected report only
+        env:
+          SUMMARY: ${{ steps.action.outputs.summary }}
+        run: |
+          echo "summary: $SUMMARY"
+          if ! printf '%s' "$SUMMARY" | grep -qF "My Custom Test Title"; then
+            echo "FAIL: title missing"
+            exit 1
+          fi
+          if ! printf '%s' "$SUMMARY" | grep -qF "### Tests"; then
+            echo "FAIL: tests list section missing"
+            exit 1
+          fi
+          if printf '%s' "$SUMMARY" | grep -qF "### Summary"; then
+            echo "FAIL: default summary report should not appear when a specific report is selected"
+            exit 1
+          fi
+          echo "PASS"
+      - name: Assert processed CTRF file written
+        run: |
+          F="$GITHUB_WORKSPACE/out/processed/ctrf.json"
+          if [ ! -f "$F" ]; then
+            echo "FAIL: $F not written"
+            exit 1
+          fi
+          cat "$F"
+          if ! tr -d '[:space:]' < "$F" | grep -qF '"tests":3'; then
+            echo "FAIL: written file missing tests count"
+            exit 1
+          fi
+          echo "PASS"

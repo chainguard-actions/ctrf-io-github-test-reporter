@@ -1,0 +1,33 @@
+name: Test failing tests reported without failing the step
+on:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - id: action
+        uses: .
+        with:
+          report-path: tests/fixtures/ctrf/failing.json
+          annotate: "false"
+      - name: Assert failed test is reported
+        env:
+          SUMMARY: ${{ steps.action.outputs.summary }}
+          REPORT: ${{ steps.action.outputs.report }}
+        run: |
+          echo "summary: $SUMMARY"
+          if ! printf '%s' "$SUMMARY" | grep -qF "### Failed Tests"; then
+            echo "FAIL: expected '### Failed Tests' section"
+            exit 1
+          fi
+          if ! printf '%s' "$SUMMARY" | grep -qF "epsilon breaks"; then
+            echo "FAIL: expected failing test name in summary"
+            exit 1
+          fi
+          COMPACT="$(printf '%s' "$REPORT" | tr -d '[:space:]')"
+          if ! printf '%s' "$COMPACT" | grep -qF '"failed":1'; then
+            echo "FAIL: report should contain failed count 1"
+            exit 1
+          fi
+          echo "PASS"

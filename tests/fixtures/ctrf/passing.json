@@ -1,0 +1,20 @@
+{
+  "results": {
+    "tool": { "name": "jest" },
+    "summary": {
+      "tests": 3,
+      "passed": 3,
+      "failed": 0,
+      "pending": 0,
+      "skipped": 0,
+      "other": 0,
+      "start": 1722511783500,
+      "stop": 1722511785500
+    },
+    "tests": [
+      { "name": "alpha passes", "status": "passed", "duration": 100, "filePath": "tests/alpha.test.ts", "suite": "alpha" },
+      { "name": "beta passes", "status": "passed", "duration": 200, "filePath": "tests/beta.test.ts", "suite": "beta" },
+      { "name": "gamma passes", "status": "passed", "duration": 300, "filePath": "tests/gamma.test.ts", "suite": "gamma" }
+    ]
+  }
+}

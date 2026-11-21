@@ -1,0 +1,24 @@
+name: Test exit-on-fail succeeds when all tests pass
+on:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - id: action
+        uses: .
+        with:
+          report-path: tests/fixtures/ctrf/passing.json
+          exit-on-fail: "true"
+          exit-on-empty: "true"
+      - name: Assert summary present
+        env:
+          SUMMARY: ${{ steps.action.outputs.summary }}
+        run: |
+          echo "summary: $SUMMARY"
+          if ! printf '%s' "$SUMMARY" | grep -qF "beta passes"; then
+            echo "FAIL: expected 'beta passes' in summary"
+            exit 1
+          fi
+          echo "PASS"
