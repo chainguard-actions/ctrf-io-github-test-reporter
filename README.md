@@ -16,6 +16,7 @@ Hardened by [Chainguard](https://www.chainguard.dev) from the upstream action at
 | v1.3.1 | [`v1.3.1`](https://github.com/chainguard-actions/ctrf-io-github-test-reporter/tree/v1.3.1) | [`78d9543`](https://github.com/ctrf-io/github-test-reporter/commit/78d95437583fad33c98174a2d2f74f789c048d4e) | [`HARDENING.md`](https://github.com/chainguard-actions/ctrf-io-github-test-reporter/blob/v1.3.1/HARDENING.md) |
 | v1.3.2 | [`v1.3.2`](https://github.com/chainguard-actions/ctrf-io-github-test-reporter/tree/v1.3.2) | [`dbb0895`](https://github.com/ctrf-io/github-test-reporter/commit/dbb08957b5b2af918b39136ab2c5532002c7649b) | [`HARDENING.md`](https://github.com/chainguard-actions/ctrf-io-github-test-reporter/blob/v1.3.2/HARDENING.md) |
 | v1.4.0 | [`v1.4.0`](https://github.com/chainguard-actions/ctrf-io-github-test-reporter/tree/v1.4.0) | [`c2e2997`](https://github.com/ctrf-io/github-test-reporter/commit/c2e2997afb89a9a515d83121ce7499e272630446) | [`HARDENING.md`](https://github.com/chainguard-actions/ctrf-io-github-test-reporter/blob/v1.4.0/HARDENING.md) |
+| v1.5.0 | [`v1.5.0`](https://github.com/chainguard-actions/ctrf-io-github-test-reporter/tree/v1.5.0) | [`15e755e`](https://github.com/ctrf-io/github-test-reporter/commit/15e755e3b91ecb55ad8f58428be50691d30d4c41) | [`HARDENING.md`](https://github.com/chainguard-actions/ctrf-io-github-test-reporter/blob/v1.5.0/HARDENING.md) |
 
 ## Privacy
 
