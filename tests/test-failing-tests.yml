@@ -1,0 +1,37 @@
+name: Test report with failing tests (no exit-on-fail)
+on:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - id: action
+        uses: .
+        with:
+          report-path: tests/fixtures/ctrf-failing.json
+      - name: Assert summary contains failed and skipped sections
+        env:
+          SUMMARY: ${{ steps.action.outputs.summary }}
+        run: |
+          echo "$SUMMARY"
+          for needle in "### Summary" "### Failed Tests" "### Skipped" "### Tests" "divides by zero safely"; do
+            if ! printf '%s' "$SUMMARY" | grep -qF "$needle"; then
+              echo "FAIL: summary missing '$needle'"
+              exit 1
+            fi
+          done
+          echo "PASS"
+      - name: Assert report output counts
+        env:
+          REPORT: ${{ steps.action.outputs.report }}
+        run: |
+          COMPACT="$(printf '%s' "$REPORT" | tr -d '[:space:]')"
+          echo "report: $COMPACT"
+          for needle in '"passed":2' '"failed":1' '"skipped":1' '"tests":4'; do
+            if ! printf '%s' "$COMPACT" | grep -qF "$needle"; then
+              echo "FAIL: report missing '$needle'"
+              exit 1
+            fi
+          done
+          echo "PASS"

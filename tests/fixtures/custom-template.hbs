@@ -1,0 +1,9 @@
+### Custom Template Marker
+
+Total tests: {{ctrf.summary.tests}}
+Passed tests: {{ctrf.summary.passed}}
+Failed tests: {{ctrf.summary.failed}}
+
+{{#each ctrf.tests}}
+- CUSTOM-ITEM: {{this.name}} ({{this.status}})
+{{/each}}

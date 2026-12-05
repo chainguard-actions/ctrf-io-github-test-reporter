@@ -1,0 +1,21 @@
+{
+  "results": {
+    "tool": { "name": "jest" },
+    "summary": {
+      "tests": 4,
+      "passed": 2,
+      "failed": 1,
+      "skipped": 1,
+      "pending": 0,
+      "other": 0,
+      "start": 1700000000000,
+      "stop": 1700000005000
+    },
+    "tests": [
+      { "name": "adds numbers", "status": "passed", "duration": 120, "suite": "math", "filePath": "src/math.test.js" },
+      { "name": "subtracts numbers", "status": "passed", "duration": 80, "suite": "math", "filePath": "src/math.test.js" },
+      { "name": "divides by zero safely", "status": "failed", "duration": 50, "suite": "math", "filePath": "src/math.test.js", "message": "Expected Infinity to equal 0", "trace": "at math.test.js:42:7" },
+      { "name": "renders legacy component", "status": "skipped", "duration": 0, "suite": "ui", "filePath": "src/ui.test.js" }
+    ]
+  }
+}

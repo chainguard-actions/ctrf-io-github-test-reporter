@@ -1,0 +1,53 @@
+name: Test title, selected reports and write-ctrf-to-file
+on:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - id: action
+        uses: .
+        with:
+          report-path: tests/fixtures/ctrf-failing.json
+          title: My Custom Test Title
+          summary-report: "true"
+          failed-report: "true"
+          annotate: "false"
+          write-ctrf-to-file: out/processed-ctrf.json
+      - name: Assert summary has title and only the selected reports
+        env:
+          SUMMARY: ${{ steps.action.outputs.summary }}
+        run: |
+          echo "$SUMMARY"
+          for needle in "My Custom Test Title" "### Summary" "### Failed Tests" "divides by zero safely"; do
+            if ! printf '%s' "$SUMMARY" | grep -qF "$needle"; then
+              echo "FAIL: summary missing '$needle'"
+              exit 1
+            fi
+          done
+          if printf '%s' "$SUMMARY" | grep -qF "### Tests"; then
+            echo "FAIL: tests table should not be rendered when not selected"
+            exit 1
+          fi
+          if printf '%s' "$SUMMARY" | grep -qF "### Skipped"; then
+            echo "FAIL: skipped report should not be rendered when not selected"
+            exit 1
+          fi
+          echo "PASS"
+      - name: Assert processed CTRF was written to file
+        run: |
+          FILE="$GITHUB_WORKSPACE/out/processed-ctrf.json"
+          if [ ! -f "$FILE" ]; then
+            echo "FAIL: $FILE not found"
+            exit 1
+          fi
+          cat "$FILE"
+          COMPACT="$(tr -d '[:space:]' < "$FILE")"
+          for needle in '"failed":1' '"tests":4' 'dividesbyzerosafely'; do
+            if ! printf '%s' "$COMPACT" | grep -qF "$needle"; then
+              echo "FAIL: written file missing '$needle'"
+              exit 1
+            fi
+          done
+          echo "PASS"

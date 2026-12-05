@@ -1,0 +1,46 @@
+name: Test basic usage with passing report
+on:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - id: action
+        uses: .
+        with:
+          report-path: tests/fixtures/ctrf-passing.json
+      - name: Assert summary output contains default reports
+        env:
+          SUMMARY: ${{ steps.action.outputs.summary }}
+        run: |
+          echo "summary:"
+          echo "$SUMMARY"
+          for needle in "### Summary" "### Tests" "adds numbers" "renders component" "Github Test Reporter"; do
+            if ! printf '%s' "$SUMMARY" | grep -qF "$needle"; then
+              echo "FAIL: summary missing '$needle'"
+              exit 1
+            fi
+          done
+          if printf '%s' "$SUMMARY" | grep -qF "### Failed Tests"; then
+            echo "FAIL: failed tests section should not appear for an all-passing report"
+            exit 1
+          fi
+          echo "PASS"
+      - name: Assert report output is the CTRF json
+        env:
+          REPORT: ${{ steps.action.outputs.report }}
+        run: |
+          echo "report: $REPORT"
+          if [ -z "$REPORT" ]; then
+            echo "FAIL: report output is empty"
+            exit 1
+          fi
+          COMPACT="$(printf '%s' "$REPORT" | tr -d '[:space:]')"
+          for needle in '"passed":3' '"failed":0' '"tests":3' 'addsnumbers'; do
+            if ! printf '%s' "$COMPACT" | grep -qF "$needle"; then
+              echo "FAIL: report missing '$needle'"
+              exit 1
+            fi
+          done
+          echo "PASS"

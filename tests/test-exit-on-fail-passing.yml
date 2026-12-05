@@ -1,0 +1,29 @@
+name: Test exit-on-fail with all passing tests
+on:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - id: action
+        uses: .
+        with:
+          report-path: tests/fixtures/ctrf-passing.json
+          exit-on-fail: "true"
+          exit-on-empty: "true"
+      - name: Assert action succeeded with summary
+        env:
+          OUTCOME: ${{ steps.action.outcome }}
+          SUMMARY: ${{ steps.action.outputs.summary }}
+        run: |
+          echo "outcome: $OUTCOME"
+          if [ "$OUTCOME" != "success" ]; then
+            echo "FAIL: expected success"
+            exit 1
+          fi
+          if ! printf '%s' "$SUMMARY" | grep -qF "### Summary"; then
+            echo "FAIL: summary missing"
+            exit 1
+          fi
+          echo "PASS"

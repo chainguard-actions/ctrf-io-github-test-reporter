@@ -1,0 +1,19 @@
+{
+  "results": {
+    "tool": { "name": "jest" },
+    "summary": {
+      "tests": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "pending": 0,
+      "other": 0,
+      "start": 1700000000000,
+      "stop": 1700000002000
+    },
+    "tests": [
+      { "name": "shard A test one", "status": "passed", "duration": 100 },
+      { "name": "shard A test two", "status": "passed", "duration": 200 }
+    ]
+  }
+}

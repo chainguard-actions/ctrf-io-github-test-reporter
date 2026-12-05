@@ -1,0 +1,34 @@
+name: Test glob pattern merging multiple reports
+on:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - id: action
+        uses: .
+        with:
+          report-path: tests/fixtures/merge/*.json
+          test-list-report: "true"
+      - name: Assert merged report contains tests from both files
+        env:
+          REPORT: ${{ steps.action.outputs.report }}
+          SUMMARY: ${{ steps.action.outputs.summary }}
+        run: |
+          echo "summary: $SUMMARY"
+          COMPACT="$(printf '%s' "$REPORT" | tr -d '[:space:]')"
+          echo "report: $COMPACT"
+          for needle in 'shardAtestone' 'shardAtesttwo' 'shardBtestone' 'shardBtestthree' '"passed":5' '"tests":5'; do
+            if ! printf '%s' "$COMPACT" | grep -qF "$needle"; then
+              echo "FAIL: merged report missing '$needle'"
+              exit 1
+            fi
+          done
+          for needle in "shard A test one" "shard B test three"; do
+            if ! printf '%s' "$SUMMARY" | grep -qF "$needle"; then
+              echo "FAIL: summary missing '$needle'"
+              exit 1
+            fi
+          done
+          echo "PASS"

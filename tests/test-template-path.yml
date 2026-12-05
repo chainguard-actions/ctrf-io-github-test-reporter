@@ -1,0 +1,31 @@
+name: Test custom report with template-path
+on:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - id: action
+        uses: .
+        with:
+          report-path: tests/fixtures/ctrf-passing.json
+          template-path: tests/fixtures/custom-template.hbs
+          custom-report: true
+      - name: Assert summary contains rendered custom template
+        env:
+          SUMMARY: ${{ steps.action.outputs.summary }}
+        run: |
+          echo "summary:"
+          echo "$SUMMARY"
+          for needle in "### Custom Template Marker" "Total tests: 3" "Passed tests: 3" "Failed tests: 0" "CUSTOM-ITEM: adds numbers (passed)"; do
+            if ! printf '%s' "$SUMMARY" | grep -qF "$needle"; then
+              echo "FAIL: summary missing '$needle'"
+              exit 1
+            fi
+          done
+          if printf '%s' "$SUMMARY" | grep -qF "{{"; then
+            echo "FAIL: template placeholders were not rendered"
+            exit 1
+          fi
+          echo "PASS"

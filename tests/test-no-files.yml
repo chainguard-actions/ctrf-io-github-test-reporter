@@ -1,0 +1,29 @@
+name: Test missing report files without exit-on-no-files
+on:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - id: action
+        uses: .
+        with:
+          report-path: tests/fixtures/does-not-exist/*.json
+      - name: Assert action exited successfully without output
+        env:
+          OUTCOME: ${{ steps.action.outcome }}
+          SUMMARY: ${{ steps.action.outputs.summary }}
+          REPORT: ${{ steps.action.outputs.report }}
+        run: |
+          echo "outcome: $OUTCOME"
+          echo "summary: $SUMMARY"
+          if [ "$OUTCOME" != "success" ]; then
+            echo "FAIL: expected success when no files found and exit-on-no-files is false"
+            exit 1
+          fi
+          if [ -n "$SUMMARY" ] || [ -n "$REPORT" ]; then
+            echo "FAIL: expected no outputs when no report is found"
+            exit 1
+          fi
+          echo "PASS"
