@@ -1,6 +1,16 @@
 {
   "owner": "ctrf-io",
   "repo": "github-test-reporter",
-  "version": "",
-  "url": "https://github.com/ctrf-io/github-test-reporter"
+  "version": "v1.6.0",
+  "commit_sha": "fdea40942e2afa76f3e6c21a5c411f934c2a0404",
+  "url": "https://github.com/ctrf-io/github-test-reporter",
+  "policy_sha": "374911c4be584df24e6da57af2d990570ef0f859",
+  "test_policy_sha": "843adf9e4b8f85d0c08b27b9d0b09dd094b54702",
+  "test_agent_version": "2",
+  "harden_agent_version": "2",
+  "dist_artifact": {
+    "gcs_uri": "gs://patch-actions-node-artifacts/dist-artifacts/ctrf-io/github-test-reporter/v1.6.0/sha256-8a1978e14657600d95107e461e949124edb054aee0062c875189efe19f8f0e02.tar.gz",
+    "sha256": "8a1978e14657600d95107e461e949124edb054aee0062c875189efe19f8f0e02",
+    "size_bytes": 7154450
+  }
 }
